@@ -1,0 +1,51 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 if (!localStorage.getItem("students")) \{\
+  localStorage.setItem("students", JSON.stringify(\{\}));\
+\}\
+\
+function saveStudent() \{\
+  const className = document.getElementById("className").value;\
+  const studentId = document.getElementById("studentId").value;\
+  const totalDays = Number(document.getElementById("totalDays").value);\
+  const presentDays = Number(document.getElementById("presentDays").value);\
+\
+  if (!studentId || presentDays > totalDays) \{\
+    alert("Invalid input");\
+    return;\
+  \}\
+\
+  const students = JSON.parse(localStorage.getItem("students"));\
+  students[className] ??= \{\};\
+  students[className][studentId] = \{ totalDays, presentDays \};\
+\
+  localStorage.setItem("students", JSON.stringify(students));\
+  alert("Saved");\
+\}\
+\
+function checkAttendance() \{\
+  const className = document.getElementById("className").value;\
+  const studentId = document.getElementById("studentId").value;\
+  const result = document.getElementById("result");\
+  const progress = document.getElementById("progress");\
+\
+  const students = JSON.parse(localStorage.getItem("students"));\
+\
+  if (!students[className] || !students[className][studentId]) \{\
+    result.innerHTML = "No data found";\
+    progress.style.width = "0%";\
+    return;\
+  \}\
+\
+  const student = students[className][studentId];\
+  const attendance = (student.presentDays / student.totalDays) * 100;\
+\
+  progress.style.width = attendance + "%";\
+  result.innerHTML = `Attendance: $\{attendance.toFixed(1)\}%<br>Absent: $\{(100-attendance).toFixed(1)\}%`;\
+\}\
+}
